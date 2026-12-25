@@ -43,12 +43,12 @@ class ChatRepository extends ServiceEntityRepository
             ->setName($message->chat->getName())
             ->setIsPrivate($message->chat->isPrivate());
 
-        $this->_em->persist($chat);
+        $this->getEntityManager()->persist($chat);
 
         $botInChat = new BotInChat($this->botService->getEntity(), $chat);
-        $this->_em->persist($botInChat);
+        $this->getEntityManager()->persist($botInChat);
 
-        $this->_em->flush();
+        $this->getEntityManager()->flush();
 
         return $chat;
     }
@@ -64,12 +64,12 @@ class ChatRepository extends ServiceEntityRepository
             ->setName($chatDataProxy->getName())
             ->setIsPrivate($chatDataProxy->isPrivate());
 
-        $this->_em->persist($chat);
+        $this->getEntityManager()->persist($chat);
 
         $botInChat = new BotInChat($this->botService->getEntity(), $chat);
-        $this->_em->persist($botInChat);
+        $this->getEntityManager()->persist($botInChat);
 
-        $this->_em->flush();
+        $this->getEntityManager()->flush();
 
         return $chat;
     }
@@ -81,7 +81,7 @@ class ChatRepository extends ServiceEntityRepository
      * @param string|null $withModuleEnabled
      * @return array|null
      */
-    public function getAllForBot(Bot $bot, string $withModuleEnabled = null): ?array
+    public function getAllForBot(Bot $bot, ?string $withModuleEnabled = null): ?array
     {
         $qb = $this->getQbForBot($bot);
 

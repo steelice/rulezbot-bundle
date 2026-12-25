@@ -38,9 +38,7 @@ class ChatLogRepository extends ServiceEntityRepository
             ->addSelect('u')
             ->andWhere('c.chat = :chat')
             ->orderBy('c.id', 'DESC')
-            ->setParameters([
-                'chat' => $chat
-            ])
+            ->setParameter('chat', $chat)
             ->setMaxResults($maxResults)
             ->getQuery()
             ->getResult();
@@ -61,8 +59,8 @@ class ChatLogRepository extends ServiceEntityRepository
             $messageLog->setIsToMe(true);
         }
 
-        $this->_em->persist($messageLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($messageLog);
+        $this->getEntityManager()->flush();
         $this->getEntityManager()->commit();
 
         return $messageLog;

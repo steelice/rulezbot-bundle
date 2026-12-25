@@ -52,9 +52,9 @@ class UserInChatRepository extends ServiceEntityRepository
 
         if (!$uic) {
             $uic = new UserInChat($chat, $user);
-            $this->_em->persist($uic);
+            $this->getEntityManager()->persist($uic);
             if ($flush) {
-                $this->_em->flush();
+                $this->getEntityManager()->flush();
             }
         }
 
@@ -73,10 +73,8 @@ class UserInChatRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('uic')
             ->where('uic.chat = :chat AND uic.user = :user')
-            ->setParameters([
-                'user' => $user,
-                'chat' => $chat,
-            ])->setMaxResults(1)->getQuery()->getOneOrNullResult();
+            ->setParameter('user', $user)
+            ->setParameter('chat', $chat)->setMaxResults(1)->getQuery()->getOneOrNullResult();
     }
 
     /**

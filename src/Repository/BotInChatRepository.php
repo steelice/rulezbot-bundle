@@ -40,7 +40,7 @@ class BotInChatRepository extends ServiceEntityRepository
 
     public function save(BotInChat $botInChat)
     {
-        $this->_em->persist($botInChat);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($botInChat);
+        $this->getEntityManager()->flush();
     }
 }

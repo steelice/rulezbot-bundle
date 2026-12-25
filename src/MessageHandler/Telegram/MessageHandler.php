@@ -46,8 +46,15 @@ class MessageHandler
         }
 
         try {
-            $this->bot->api->sendMessage($msg->chatId, $msg->text, $msg->parseMode, $msg->disablePreview,
-                null, $msg->replyToMessageId, $msg->replyMarkup, $msg->disableNotification);
+            $this->bot->api->sendMessage(
+                $msg->chatId,
+                $msg->text,
+                $msg->parseMode,
+                $msg->disablePreview,
+                $msg->replyToMessageId,
+                $msg->replyMarkup,
+                $msg->disableNotification,
+            );
         } catch (HttpException $e) {
             if (str_contains($e->getMessage(), 'rights to send')) {
                 $botInChat->setIsActive(false);

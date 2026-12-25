@@ -23,7 +23,6 @@ class MessageStickerHandler
         $this->bot->api->sendSticker(
             $msg->chatId,
             $msg->sticker,
-            null,
             $msg->replyToMessageId,
             $msg->replyMarkup,
             $msg->disableNotification

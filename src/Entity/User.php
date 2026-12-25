@@ -4,7 +4,6 @@ namespace Rulezdev\RulezbotBundle\Entity;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -74,14 +73,8 @@ class User implements HasFileEntityInterface
     #[ORM\Column(type: 'float', nullable: true)]
     private ?float $geoLng;
 
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?DateTimeInterface $lastSeen;
-
-    public function __construct()
-    {
-        $this->geos = new ArrayCollection();
-        $this->youtubeMP3s = new ArrayCollection();
-    }
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    private ?DateTimeImmutable $lastSeen;
 
     /**
      * @return mixed
@@ -303,7 +296,7 @@ class User implements HasFileEntityInterface
 
     public function setLastSeen(DateTimeInterface $lastSeen): self
     {
-        $this->lastSeen = $lastSeen;
+        $this->lastSeen = DateTimeImmutable::createFromInterface($lastSeen);
 
         return $this;
     }

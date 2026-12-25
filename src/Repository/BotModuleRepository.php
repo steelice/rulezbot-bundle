@@ -25,10 +25,8 @@ class BotModuleRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('m')
             ->andWhere('m.alias = :alias OR m.className = :class')
-            ->setParameters([
-                'alias' => $alias,
-                'class' => $className
-            ])
+            ->setParameter('alias', $alias)
+            ->setParameter('class', $className)
             ->getQuery()
             ->getOneOrNullResult();
     }

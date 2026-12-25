@@ -56,22 +56,14 @@ class UserRepository extends ServiceEntityRepository
             if (!$how2Call && !empty($tgData->getUsername())) {
                 $how2Call = $tgData->getUsername();
             }
-            $this->getEntityManager()->getConnection()->prepare('INSERT INTO user SET 
-                msg_id = :msgId, 
-                msg_username = :username, 
-                msg_first_name = :firstName,
-                msg_last_name = :lastName,
-                lang = :lang,
-                how2call = :howCall 
-                ')
-                ->executeStatement([
-                    'msgId'     => $tgData->getId(),
-                    'username'  => $tgData->getUsername() ?: null,
-                    'firstName' => $tgData->getFirstName() ?: '',
-                    'lastName'  => $tgData->getLastName() ?: '',
-                    'lang'      => $tgData->getLanguageCode() ?: 'ru',
-                    'howCall'   => $how2Call
-                ]);
+            $this->getEntityManager()->getConnection()->insert('user', [
+                'msg_id'         => $tgData->getId(),
+                'msg_username'   => $tgData->getUsername() ?: null,
+                'msg_first_name' => $tgData->getFirstName() ?: '',
+                'msg_last_name'  => $tgData->getLastName() ?: '',
+                'lang'           => $tgData->getLanguageCode() ?: 'ru',
+                'how2call'       => $how2Call,
+            ]);
             $user = $this->createQueryBuilder('u')
                 ->where('u.msgId = :msgId')
                 ->setParameter('msgId', $tgData->getId())

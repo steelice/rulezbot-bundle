@@ -28,7 +28,6 @@ class MessageAnimationHandler
                 $msg->animation,
                 null,
                 $msg->caption,
-                null,
                 $msg->replyToMessageId,
                 $msg->replyMarkup,
                 $msg->disableNotification,

@@ -38,7 +38,6 @@ class MessagePhotoHandler
                 $msg->chatId,
                 $photo,
                 $msg->caption,
-                null,
                 $msg->replyToMessageId,
                 $msg->replyMarkup,
                 $msg->disableNotification,
